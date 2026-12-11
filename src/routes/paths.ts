@@ -1,0 +1,43 @@
+/** Centralised route paths. Never hard-code a URL elsewhere. */
+export const ROUTES = {
+  home: '/',
+  construction: '/construction',
+  professionals: '/professionals',
+  professionalDetail: (id: string) => `/professionals/${id}`,
+  requestService: '/request-service',
+  requestServiceFor: (professionalId: string) => `/request-service?professional=${professionalId}`,
+  materials: '/materials',
+  equipment: '/equipment',
+  realEstate: '/real-estate',
+  about: '/about',
+  contact: '/contact',
+  login: '/login',
+  register: '/register',
+  registerAs: (role: 'customer' | 'professional' | 'supplier') => `/register?role=${role}`,
+  forgotPassword: '/forgot-password',
+  resetPassword: '/reset-password',
+
+  dashboard: '/dashboard',
+  notifications: '/dashboard/notifications',
+  account: '/dashboard/account',
+  customer: {
+    overview: '/dashboard/customer',
+    requests: '/dashboard/customer/requests',
+    saved: '/dashboard/customer/saved',
+  },
+  professional: {
+    overview: '/dashboard/professional',
+    profile: '/dashboard/professional/profile',
+    requests: '/dashboard/professional/requests',
+    availability: '/dashboard/professional/availability',
+    portfolio: '/dashboard/professional/portfolio',
+    verification: '/dashboard/professional/verification',
+  },
+  admin: {
+    overview: '/dashboard/admin',
+    verification: '/dashboard/admin/verification',
+    professionals: '/dashboard/admin/professionals',
+    customers: '/dashboard/admin/customers',
+    requests: '/dashboard/admin/requests',
+  },
+} as const
